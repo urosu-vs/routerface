@@ -28,6 +28,9 @@ class Settings(BaseSettings):
 
 settings = Settings()
 
-# Supabase/Render včasih dajo naslov, ki se začne s "postgres://" – SQLAlchemy pozna samo "postgresql://".
-if settings.database_url.startswith("postgres://"):
-    settings.database_url = "postgresql://" + settings.database_url[len("postgres://"):]
+# Supabase/Render dajo naslov "postgres://" ali "postgresql://". SQLAlchemy 2.1 za to privzeto
+# išče gonilnik psycopg (v3), nameščen pa je psycopg2 – zato gonilnik določimo izrecno.
+for _pre in ("postgres://", "postgresql://"):
+    if settings.database_url.startswith(_pre):
+        settings.database_url = "postgresql+psycopg2://" + settings.database_url[len(_pre):]
+        break
