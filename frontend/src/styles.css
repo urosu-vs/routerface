@@ -1,0 +1,450 @@
+/* ---------- barve (svetla in temna tema) ---------- */
+:root {
+  --bg: #F4F5F7; --surface: #FFFFFF; --surface-2: #F4F5F7; --ink: #15191F; --muted: #5A6170; --muted-2: #3A404C;
+  --line: #DDE1E7; --line-2: #E8EBEF; --input-line: #C5CBD4;
+  --accent: #1D4ED8; --accent-hover: #1E40AF; --accent-soft: #EEF2FB; --accent-text: #1D4ED8;
+  --ok: #136C3C; --ok-soft: #E3F4EA; --warn: #9A4A00; --warn-soft: #FFF1DF;
+  --off: #4A5160; --off-soft: #ECEEF1; --bad: #A8231A; --bad-soft: #FDE8E7; --bad-line: #E7B4B0; --danger: #B42318;
+  --header: #15191F; --header-line: #15191F; --shadow: 0 12px 40px rgba(21, 25, 31, .25);
+}
+[data-theme="dark"] {
+  --bg: #0F1217; --surface: #1A1F27; --surface-2: #141820; --ink: #E8EBF0; --muted: #A7AEBA; --muted-2: #C9CED6;
+  --line: #2C333E; --line-2: #262C36; --input-line: #3A424F;
+  --accent-soft: #1E2A47; --accent-text: #8FB0FF;
+  --ok: #5FD39A; --ok-soft: #12301F; --warn: #F3B46A; --warn-soft: #3A2A12;
+  --off: #B8BEC8; --off-soft: #2A303A; --bad: #F28B82; --bad-soft: #3A1A18; --bad-line: #6B302B;
+  --header: #0A0C10; --header-line: #262C36; --shadow: 0 12px 40px rgba(0, 0, 0, .5);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 15px; }
+button, input { font-family: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .6; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+.muted { color: var(--muted); }
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ---------- gumbi ---------- */
+.btn { height: 44px; padding: 0 18px; border-radius: 8px; font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; transition: background .15s, border-color .15s; }
+.btn-sm { height: 40px; padding: 0 14px; font-size: 14px; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--input-line); font-weight: 500; }
+.btn-secondary:hover:not(:disabled) { background: var(--surface-2); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger-outline { background: var(--surface); color: var(--bad); border-color: var(--bad-line); }
+.btn-blocked { background: var(--bad-soft); color: var(--bad); border-color: var(--bad-line); }
+.btn-block { width: 100%; }
+.link-btn { border: none; background: none; padding: 0; color: var(--accent-text); font-weight: 600; font-size: inherit; text-decoration: underline; }
+.back { align-self: flex-start; border: none; background: none; padding: 8px 0; color: var(--accent-text); font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.icon-btn { width: 40px; height: 40px; border-radius: 20px; border: 1px solid #4A5160; background: transparent; color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+
+/* ---------- obrazci ---------- */
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; }
+.field input { height: 46px; border: 1px solid var(--input-line); border-radius: 8px; padding: 0 12px; font-size: 16px; font-weight: 400; background: var(--surface); color: var(--ink); }
+.field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.field .hint { font-weight: 400; font-size: 13px; color: var(--muted); }
+.error { margin: 0; font-size: 14px; color: var(--bad); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+/* ---------- kartice in razporeditev ---------- */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.pad { padding: 22px; }
+main.page { max-width: 1180px; width: 100%; margin: 0 auto; padding: 28px 20px 96px; display: flex; flex-direction: column; gap: 22px; }
+main.narrow { max-width: 720px; }
+h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.01em; }
+h2 { margin: 0; font-size: 18px; font-weight: 600; }
+.page-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; }
+.page-head > div { flex: 1 1 280px; display: flex; flex-direction: column; gap: 4px; }
+.page-head p { margin: 0; color: var(--muted); }
+
+/* ---------- glava ---------- */
+.header { background: var(--header); color: #fff; border-bottom: 1px solid var(--header-line); }
+.header-inner { max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.brand { border: none; background: none; color: #fff; display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 18px; font-weight: 700; }
+.header .spacer { flex: 1; }
+.header .user { font-size: 14px; color: #C9CED6; }
+.header .btn-ghost { height: 40px; padding: 0 14px; border: 1px solid #4A5160; border-radius: 8px; background: transparent; color: #fff; font-size: 14px; font-weight: 500; }
+
+/* ---------- prijava ---------- */
+.auth { flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px 16px; }
+.auth-box { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 24px; }
+.logo { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+.logo-mark { width: 44px; height: 44px; border-radius: 10px; background: #15191F; display: flex; align-items: center; justify-content: center; }
+.auth .card { padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+.auth form { display: flex; flex-direction: column; gap: 14px; }
+.theme-fixed { position: fixed; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 22px; border: 1px solid var(--input-line); background: var(--surface); color: var(--ink); display: flex; align-items: center; justify-content: center; z-index: 5; }
+
+/* ---------- statistika, kartice naprav ---------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.stat { padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.stat span:first-child { font-size: 13px; color: var(--muted); font-weight: 500; }
+.stat span:last-child { font-size: 28px; font-weight: 700; }
+.devices { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.device-card { text-align: left; padding: 20px; display: flex; flex-direction: column; gap: 16px; color: var(--ink); font-size: 15px; }
+.device-card:hover { border-color: var(--accent); }
+.row { display: flex; align-items: center; gap: 12px; width: 100%; }
+.row.wrap { flex-wrap: wrap; gap: 10px; }
+.grow { flex: 1; min-width: 0; }
+.dev-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-text); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.dev-name { font-size: 17px; font-weight: 600; display: block; }
+.empty { border: 1px dashed var(--muted); border-radius: 14px; padding: 48px 22px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; background: var(--surface); }
+
+/* ---------- značke ---------- */
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.badge .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.badge-online { background: var(--ok-soft); color: var(--ok); }
+.badge-rebooting { background: var(--warn-soft); color: var(--warn); }
+.badge-offline { background: var(--off-soft); color: var(--off); }
+.badge-blocked { background: var(--bad-soft); color: var(--bad); }
+
+/* ---------- podrobnosti naprave ---------- */
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); }
+.tab { height: 46px; padding: 0 16px; border: none; border-bottom: 3px solid transparent; background: none; color: var(--muted); font-size: 15px; font-weight: 500; margin-bottom: -1px; }
+.tab[aria-selected="true"] { border-bottom-color: var(--accent); color: var(--ink); font-weight: 600; }
+.split { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.info { flex: 999 1 460px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px 24px; }
+.info div { display: flex; flex-direction: column; gap: 4px; }
+.info span:first-child { font-size: 13px; color: var(--muted); font-weight: 500; }
+.manage { flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px; }
+.manage p { margin: 0; font-size: 14px; color: var(--muted); }
+.divider { height: 1px; background: var(--line-2); }
+.notice { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 500; }
+.notice-warn { background: var(--warn-soft); color: var(--warn); }
+.notice-info { background: var(--accent-soft); color: var(--accent-text); font-weight: 400; font-size: 14px; }
+.table-wrap { overflow-x: auto; }
+.table { min-width: 680px; }
+.tr { display: grid; grid-template-columns: 2fr 1.1fr 1.4fr 1.6fr 1.3fr; gap: 12px; padding: 12px 22px; align-items: center; border-top: 1px solid var(--line-2); }
+.tr.th { background: var(--surface-2); border-top: none; font-size: 13px; font-weight: 600; color: var(--muted); }
+.tr .end { display: flex; justify-content: flex-end; text-align: right; }
+.rule { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 22px; border-bottom: 1px solid var(--line-2); }
+.rule:last-child { border-bottom: none; }
+.pills { display: flex; gap: 8px; }
+.pill { height: 40px; min-width: 72px; border: 1px solid var(--input-line); border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 500; }
+.pill[aria-pressed="true"] { border: 2px solid var(--accent); background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+
+/* ---------- čarovnik ---------- */
+.progress { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.progress span { height: 6px; border-radius: 3px; background: var(--line); }
+.progress span.on { background: var(--accent); }
+.choice { text-align: left; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; color: var(--ink); font-size: 14px; }
+.choice:hover, .choice[aria-pressed="true"] { border-color: var(--accent); }
+.choice strong { font-size: 17px; }
+.center { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 40px 22px; }
+.ok-circle { width: 56px; height: 56px; border-radius: 50%; background: var(--ok-soft); color: var(--ok); display: flex; align-items: center; justify-content: center; }
+
+/* ---------- okno, obvestilo, nalaganje ---------- */
+.overlay { position: fixed; inset: 0; background: rgba(10, 12, 16, .6); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 20; }
+.dialog { width: 100%; max-width: 440px; background: var(--surface); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.dialog p { margin: 0; color: var(--muted-2); line-height: 1.5; }
+.dialog .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: calc(100% - 32px); background: #15191F; color: #fff; padding: 14px 20px; border-radius: 10px; font-size: 15px; font-weight: 500; z-index: 30; outline: 1px solid var(--line); }
+.toast.err { background: var(--danger); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin .9s linear infinite; }
+.loading { padding: 60px; display: flex; justify-content: center; color: var(--muted); }
+
+/* ---------- pomočnik ---------- */
+.help-btn { position: fixed; right: 20px; bottom: 20px; height: 52px; padding: 0 20px 0 16px; border: none; border-radius: 26px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; box-shadow: var(--shadow); z-index: 15; }
+.chat { position: fixed; right: 20px; bottom: 20px; width: 380px; max-width: calc(100vw - 32px); height: 560px; max-height: calc(100vh - 40px); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden; z-index: 15; }
+.chat-head { background: #15191F; color: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+.chat-head small { display: block; font-size: 13px; color: #C9CED6; }
+.chat-log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column-reverse; gap: 10px; background: var(--surface-2); }
+.msg { max-width: 88%; padding: 10px 14px; font-size: 15px; display: flex; flex-direction: column; gap: 8px; }
+.msg.me { align-self: flex-end; background: var(--accent); color: #fff; border-radius: 14px 14px 4px 14px; }
+.msg.bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; }
+.msg ol { margin: 0; padding-left: 20px; font-size: 14px; color: var(--muted-2); display: flex; flex-direction: column; gap: 4px; }
+.chips { display: flex; gap: 6px; overflow-x: auto; padding: 10px 12px; border-top: 1px solid var(--line-2); }
+.chip { flex-shrink: 0; height: 36px; padding: 0 12px; border: 1px solid var(--input-line); border-radius: 18px; background: var(--surface); color: var(--ink); font-size: 13px; }
+.chat-input { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line-2); }
+.chat-input input { flex: 1; min-width: 0; height: 44px; border: 1px solid var(--input-line); border-radius: 8px; padding: 0 12px; font-size: 15px; background: var(--surface); color: var(--ink); }
+
+/* ---------- nadgradnja: dnevnik, urejanje, preimenovanje ---------- */
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; padding: 18px 22px 6px; }
+.events { list-style: none; margin: 0; padding: 4px 0; }
+.event { display: flex; gap: 12px; align-items: flex-start; padding: 10px 22px; border-top: 1px solid var(--line-2); font-size: 14px; }
+.event:first-child { border-top: none; }
+.event time { font-size: 13px; }
+.event-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; background: var(--accent-text); }
+.tone-ok { background: var(--ok); } .tone-warn { background: var(--warn); } .tone-bad { background: var(--bad); }
+.info-head { grid-column: 1 / -1; flex-direction: row !important; align-items: center; justify-content: space-between; }
+.info-head h2 { font-size: 16px; }
+.client-name { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.link-btn.small { font-size: 12px; font-weight: 500; }
+.rename { display: flex; gap: 6px; align-items: center; }
+.rename input { min-width: 0; width: 100%; height: 40px; border: 1px solid var(--accent); border-radius: 8px; padding: 0 10px; font-size: 15px; background: var(--surface); color: var(--ink); }
+.dialog .field input { width: 100%; }
+
+/* =====================================================================
+   v0.3 – nov izgled: svetla, mirna podlaga, ena temno zelena barva,
+   velika tipografija, monospace za podatke in "živi" animirani elementi.
+   ===================================================================== */
+:root {
+  --bg: #FAFAF9; --surface: #FFFFFF; --surface-2: #F2F2EF; --ink: #111111; --muted: #66665F; --muted-2: #3A3A36;
+  --line: #E4E4DF; --line-2: #EDEDE9; --input-line: #D2D2CC;
+  --accent: #17624A; --accent-hover: #0F4C39; --accent-soft: #E7F0EC; --accent-text: #17624A;
+  --brand: #D9542C;
+  --ok: #17624A; --ok-soft: #E7F0EC;
+  --header: rgba(250, 250, 249, .82); --header-line: #E4E4DF; --shadow: 0 10px 30px rgba(17, 17, 17, .10);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+[data-theme="dark"] {
+  --bg: #0E0F0E; --surface: #161816; --surface-2: #1D201D; --ink: #ECECE8; --muted: #A2A39C; --muted-2: #C9CAC4;
+  --line: #2A2D2A; --line-2: #232623; --input-line: #3A3E3A;
+  --accent: #1E7A5C; --accent-hover: #239270; --accent-soft: #15271F; --accent-text: #74D3AC;
+  --brand: #F07A50;
+  --ok: #74D3AC; --ok-soft: #15271F;
+  --header: rgba(14, 15, 14, .82); --header-line: #2A2D2A; --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+}
+body { font-family: 'Schibsted Grotesk', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; background: var(--bg); }
+h1 { font-weight: 500; letter-spacing: -.035em; }
+h2 { font-weight: 500; letter-spacing: -.02em; }
+
+/* glava: svetla, prosojna, lepljiva */
+.header { position: sticky; top: 0; z-index: 10; background: var(--header); color: var(--ink); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); animation: drop .6s var(--ease) both; }
+.brand { color: var(--ink); font-weight: 500; font-size: 20px; letter-spacing: -.03em; }
+.brand-mark, .logo-mark { color: var(--brand); display: inline-flex; }
+.logo-mark { background: transparent; width: auto; height: auto; }
+.header .user { color: var(--muted); }
+.icon-btn { border-color: var(--line); color: var(--ink); background: var(--surface); }
+.icon-btn:hover { border-color: var(--ink); }
+.header .btn-ghost { border-color: var(--line); color: var(--ink); background: var(--surface); }
+.header .btn-ghost:hover { border-color: var(--ink); }
+.theme-fixed:hover { border-color: var(--ink); }
+
+/* gumbi */
+.btn { border-radius: 8px; font-weight: 500; transition: background .2s, border-color .2s, transform .15s var(--ease), box-shadow .2s; }
+.btn:active:not(:disabled) { transform: translateY(1px) scale(.99); }
+.btn-secondary:hover:not(:disabled) { border-color: var(--ink); background: var(--surface); }
+.btn-cta { height: 52px; padding: 0 8px 0 20px; gap: 16px; font-size: 16px; border-radius: 10px; }
+.cta-chip { width: 36px; height: 36px; border-radius: 7px; background: rgba(255, 255, 255, .16); display: inline-flex; align-items: center; justify-content: center; transition: transform .25s var(--ease); }
+.btn-cta:hover .cta-chip { transform: rotate(90deg); }
+.link-btn { color: var(--accent-text); }
+
+/* kartice */
+.card { border-color: var(--line); border-radius: 12px; }
+.device-card { transition: border-color .2s, transform .25s var(--ease), box-shadow .25s; animation: rise .55s var(--ease) both; }
+.device-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--ink); }
+.device-card .open-arrow { font-size: 18px; color: var(--muted); transition: transform .25s var(--ease), color .2s; }
+.device-card:hover .open-arrow { transform: translate(3px, -3px); color: var(--accent-text); }
+.dev-icon { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+.badge { font-weight: 500; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: .02em; }
+.badge-online .dot { animation: beat 2.4s ease-in-out infinite; }
+.badge-rebooting .dot { animation: beat .9s ease-in-out infinite; }
+
+/* naslovni del */
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding-top: 12px; }
+.hero-text { flex: 1 1 360px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.hero-title { font-size: clamp(48px, 8vw, 88px); line-height: .98; letter-spacing: -.055em; margin: 0; overflow: hidden; padding-bottom: 6px; }
+.hero-title span { display: inline-block; animation: unmask .9s var(--ease) .1s both; }
+.hero-sub { margin: 0; font-size: clamp(24px, 3.4vw, 34px); letter-spacing: -.03em; color: var(--muted); animation: rise .7s var(--ease) .25s both; }
+.hero-lead { margin: 6px 0 10px; max-width: 440px; color: var(--muted-2); font-size: 16px; line-height: 1.5; animation: rise .7s var(--ease) .35s both; }
+.hero .btn-cta { animation: rise .7s var(--ease) .45s both; }
+.hero-art { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; align-items: center; animation: fade 1s var(--ease) .2s both; }
+.topo-hint { margin: 0; font-size: 13px; }
+.section-title { font-size: 26px; margin: 18px 0 -6px; animation: rise .6s var(--ease) both; }
+.section-title span { color: var(--muted); }
+
+/* vrstica v živo */
+.live-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); animation: rise .6s var(--ease) .5s both; }
+.live-strip b { color: var(--ink); font-weight: 500; }
+.live-strip .bad b { color: var(--bad); }
+.live-strip .sep { opacity: .5; }
+.live-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); letter-spacing: .08em; font-size: 12px; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(23, 98, 74, .55); animation: ping 1.8s ease-out infinite; }
+
+/* segmentni zavihki */
+.tabs { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); align-self: flex-start; }
+.tab { height: 40px; padding: 0 18px; border: none; border-radius: 9px; margin: 0; color: var(--muted); font-weight: 500; transition: background .2s, color .2s, box-shadow .2s; }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(17, 17, 17, .12); border-bottom-color: transparent; font-weight: 500; }
+
+/* zemljevid omrežja */
+.topo { margin: 0; width: 100%; max-width: 560px; }
+.topo svg { width: 100%; height: auto; display: block; overflow: visible; }
+.topo-rings circle { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 6; }
+.topo-rings { transform-origin: 260px 200px; animation: spin 90s linear infinite; }
+.topo-orbit circle { fill: none; stroke: var(--line); stroke-width: 1; }
+.topo-link .base { stroke: var(--line); stroke-width: 2; }
+.topo-link .flow { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 3 21; stroke-linecap: round; animation: flow 1.6s linear infinite; }
+.topo-link.is-rebooting .flow { stroke: var(--warn); animation-duration: .6s; }
+.topo-link.is-offline .base { stroke-dasharray: 4 6; }
+.topo-link.is-blocked .base { stroke: var(--bad); stroke-dasharray: 6 6; opacity: .6; }
+.topo-link .cut circle { fill: var(--surface); stroke: var(--bad); stroke-width: 1.5; }
+.topo-link .cut path { stroke: var(--bad); stroke-width: 2; stroke-linecap: round; }
+.topo-center circle { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
+.topo-center .halo { fill: none; stroke: var(--accent); stroke-width: 1; opacity: .35; transform-origin: 260px 200px; animation: halo 3s ease-out infinite; }
+.topo-center .glyph { fill: none; stroke: var(--brand); stroke-width: 1.9; stroke-linecap: round; }
+.topo-node { animation: pop .5s var(--ease) both; }
+.topo-node .dot { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; transition: r .2s var(--ease); }
+.topo-node .core { fill: var(--accent); }
+.topo-node.is-offline .dot { stroke: var(--off); } .topo-node.is-offline .core { fill: var(--off); }
+.topo-node.is-blocked .dot { stroke: var(--bad); } .topo-node.is-blocked .core { fill: var(--bad); }
+.topo-node.is-rebooting .dot { stroke: var(--warn); } .topo-node.is-rebooting .core { fill: var(--warn); }
+.topo-node .pulse { fill: none; stroke: var(--warn); stroke-width: 1.5; animation: halo 1.2s ease-out infinite; }
+.topo-node.clickable { cursor: pointer; outline: none; }
+.topo-node.clickable:hover .dot, .topo-node.clickable:focus-visible .dot { r: 18; stroke-width: 2.5; }
+.topo-node.clickable:focus-visible .dot { stroke: var(--ink); }
+.topo .lbl { font-size: 13px; fill: var(--ink); text-anchor: middle; font-family: 'Schibsted Grotesk', system-ui, sans-serif; }
+.topo .lbl.strong { font-weight: 500; }
+.topo .lbl.mono { font-size: 11px; fill: var(--muted); font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+.topo-card { display: flex; flex-direction: column; align-items: center; padding: 12px 16px 16px; animation: rise .5s var(--ease) both; }
+.topo-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--muted); }
+.topo-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.lg-ok { background: var(--accent); } .lg-bad { background: var(--bad); } .lg-warn { background: var(--warn); }
+
+/* nalaganje strani in prehodi med zasloni */
+main.page { gap: 26px; }
+main.page > :not(.hero):not(.live-strip):not(.section-title):not(.devices) { animation: rise .5s var(--ease) both; }
+.dialog { animation: pop .25s var(--ease) both; }
+.overlay { animation: fade .2s ease both; backdrop-filter: blur(2px); }
+.toast { animation: toast .35s var(--ease) both; outline: none; box-shadow: var(--shadow); }
+.chat { animation: pop .3s var(--ease) both; transform-origin: bottom right; }
+.help-btn { background: var(--ink); color: var(--bg); transition: transform .2s var(--ease); }
+.help-btn:hover { transform: translateY(-2px); }
+.event { animation: rise .4s var(--ease) both; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes drop { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+@keyframes unmask { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes toast { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+@keyframes halo { from { transform: scale(1); opacity: .45; } to { transform: scale(1.6); opacity: 0; } }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(23, 98, 74, .5); } 80%, 100% { box-shadow: 0 0 0 8px rgba(23, 98, 74, 0); } }
+@keyframes beat { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* kdor ima v sistemu izklopljene animacije, jih ne vidi */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+.logo { font-weight: 500; letter-spacing: -.04em; font-size: 30px; animation: rise .6s var(--ease) both; }
+.auth .card { animation: rise .6s var(--ease) .1s both; box-shadow: var(--shadow); }
+.hero-title { font-size: clamp(44px, 6.4vw, 76px); }
+.topo-node { transform-box: fill-box; transform-origin: center; }
+.topo-node .pulse { transform-box: fill-box; transform-origin: center; }
+.topo-center .halo { transform-box: fill-box; transform-origin: center; }
+.topo-rings { transform-box: view-box; }
+.topo-node .hit { fill: transparent; pointer-events: all; }
+@media (max-width: 560px) { .header .user { display: none; } .header-inner { flex-wrap: nowrap; } .brand { font-size: 18px; } }
+
+/* =====================================================================
+   v0.3.1 – lastna identiteta RouterFace: "Signal"
+   indigo za dejanja, turkizna za živ promet, hladna svetla podlaga,
+   Plus Jakarta Sans + JetBrains Mono, zaobljene oblike.
+   ===================================================================== */
+:root {
+  --bg: #F4F6FB; --surface: #FFFFFF; --surface-2: #EEF1F8; --ink: #0B1220; --muted: #59627A; --muted-2: #313A52;
+  --line: #E0E5F0; --line-2: #E9EDF5; --input-line: #CBD2E1;
+  --accent: #4F46E5; --accent-hover: #4338CA; --accent-soft: #EEEDFD; --accent-text: #4338CA;
+  --signal: #0E9FB8; --signal-soft: #E3F6F9;
+  --brand: #0E9FB8;
+  --ok: #15803D; --ok-soft: #E6F4EA;
+  --warn: #B45309; --warn-soft: #FEF3E2;
+  --header: rgba(244, 246, 251, .8); --header-line: #E0E5F0; --shadow: 0 12px 32px rgba(11, 18, 32, .10);
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+[data-theme="dark"] {
+  --bg: #0A0F1C; --surface: #111827; --surface-2: #172033; --ink: #E6EAF2; --muted: #9AA4BA; --muted-2: #C7CEDD;
+  --line: #243049; --line-2: #1C263B; --input-line: #33405C;
+  --accent: #5B54E8; --accent-hover: #6D67F0; --accent-soft: #1D1F45; --accent-text: #A5B4FC;
+  --signal: #2CC6DF; --signal-soft: #0F2A33; --brand: #2CC6DF;
+  --ok: #4ADE80; --ok-soft: #12291C; --warn: #FBBF24; --warn-soft: #2E2410;
+  --header: rgba(10, 15, 28, .8); --header-line: #243049; --shadow: 0 12px 32px rgba(0, 0, 0, .5);
+}
+body, .topo .lbl { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.mono, .badge, .live-strip, .topo .lbl.mono, .topo-legend { font-family: var(--mono); }
+h1 { font-weight: 700; letter-spacing: -.03em; }
+h2 { font-weight: 600; letter-spacing: -.015em; }
+.hero-title { font-weight: 800; letter-spacing: -.04em; }
+.hero-title span { background: linear-gradient(100deg, var(--ink) 55%, var(--accent) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-sub { font-weight: 500; }
+.brand { font-weight: 700; letter-spacing: -.02em; }
+.logo { font-weight: 700; }
+.section-title { font-weight: 700; }
+.section-title span { font-weight: 500; }
+
+/* zaobljene, "pill" oblike */
+.btn, .header .btn-ghost { border-radius: 999px; }
+.btn-cta { padding: 0 6px 0 22px; border-radius: 999px; }
+.cta-chip { border-radius: 50%; }
+.card { border-radius: 18px; }
+.field input, .chat-input input, .rename input { border-radius: 12px; }
+.tabs { border-radius: 999px; }
+.tab { border-radius: 999px; }
+.tab[aria-selected="true"] { background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(79, 70, 229, .3); }
+.dev-icon { border-radius: 12px; background: var(--accent-soft); color: var(--accent-text); border-color: transparent; }
+.badge-online { background: var(--ok-soft); color: var(--ok); }
+.help-btn { background: var(--accent); color: #fff; }
+.chat-head { background: linear-gradient(120deg, #1E1B4B, #312E81); }
+
+/* "signal": živ promet je turkizen, dejanja indigo */
+.live-dot { background: var(--signal); animation: ping2 1.8s ease-out infinite; }
+.live-pill { border-color: var(--signal); color: var(--signal); background: var(--signal-soft); }
+.topo-link .flow { stroke: var(--signal); }
+.topo-node .dot { stroke: var(--signal); }
+.topo-node .core { fill: var(--signal); }
+.topo-center circle { stroke: var(--accent); }
+.topo-center .halo { stroke: var(--signal); }
+.topo-center .glyph { stroke: var(--accent); }
+.topo-rings circle { stroke: var(--line); }
+.lg-ok { background: var(--signal); }
+.device-card:hover { border-color: var(--accent); }
+@keyframes ping2 { 0% { box-shadow: 0 0 0 0 rgba(14, 159, 184, .55); } 80%, 100% { box-shadow: 0 0 0 9px rgba(14, 159, 184, 0); } }
+
+/* ---------- prijava: zamegljeno ime projekta v ozadju ---------- */
+.auth { position: relative; overflow: hidden; isolation: isolate; }
+.auth-box { position: relative; z-index: 1; }
+.auth-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0; }
+.auth-bg::before, .auth-bg::after { content: ""; position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(90px); opacity: .35; }
+.auth-bg::before { background: var(--accent); top: -18vmax; left: -12vmax; animation: drift 18s ease-in-out infinite alternate; }
+.auth-bg::after { background: var(--signal); bottom: -20vmax; right: -14vmax; animation: drift 22s ease-in-out infinite alternate-reverse; }
+.auth-bg-word {
+  position: relative; font-weight: 800; letter-spacing: -.06em; line-height: .9; white-space: nowrap;
+  font-size: clamp(110px, 21vw, 340px);
+  background: linear-gradient(100deg, var(--accent) 10%, var(--signal) 90%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: blur(10px); opacity: .32; user-select: none;
+  animation: fade 1.4s var(--ease) both, sway 14s ease-in-out infinite alternate;
+}
+.auth-bg-word.second { opacity: .14; filter: blur(16px); transform: translateX(12%); animation: fade 1.8s var(--ease) both, sway 18s ease-in-out infinite alternate-reverse; }
+[data-theme="dark"] .auth-bg-word { opacity: .42; }
+[data-theme="dark"] .auth-bg-word.second { opacity: .2; }
+[data-theme="dark"] .auth-bg::before, [data-theme="dark"] .auth-bg::after { opacity: .28; }
+.auth .card { background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+@keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(6vmax, 4vmax) scale(1.12); } }
+@keyframes sway { from { translate: -3% 0; } to { translate: 3% 0; } }
+@media (max-width: 560px) { .auth-bg-word { font-size: 32vw; } }
+/* popravek: prosojnost besed naj ostane nizka (animacija "fade" jo je dvignila na 1) */
+.auth-bg { animation: fade 1.4s var(--ease) both; }
+.auth-bg-word { animation: sway 14s ease-in-out infinite alternate; opacity: .22; }
+.auth-bg-word.second { animation: sway 18s ease-in-out infinite alternate-reverse; opacity: .12; }
+[data-theme="dark"] .auth-bg-word { opacity: .34; }
+[data-theme="dark"] .auth-bg-word.second { opacity: .16; }
+@media (max-width: 560px) {
+  .auth-bg { justify-content: space-between; padding: 70px 0 40px; }
+  .auth-bg-word { font-size: 36vw; }
+  .auth-bg-word.second { transform: none; }
+}
+
+/* ---------- prijava: tekoči napis (drsi v desno, na levi pride nazaj) ---------- */
+.auth-bg { align-items: stretch; }
+.marquee { width: 100%; overflow: hidden; }
+.marquee-track { display: flex; width: max-content; animation: marquee-right 40s linear infinite; }
+.marquee.second .marquee-track { animation-duration: 60s; }
+.marquee-half { display: flex; flex-shrink: 0; }
+.auth-bg-word { animation: none; padding-right: .35em; }
+.marquee.first .auth-bg-word { opacity: .22; }
+.marquee.second .auth-bg-word { opacity: .12; filter: blur(16px); transform: none; }
+[data-theme="dark"] .marquee.first .auth-bg-word { opacity: .34; }
+[data-theme="dark"] .marquee.second .auth-bg-word { opacity: .16; }
+/* trak je dolg dve enaki polovici: premik za polovico (-50 % → 0) je neopazen skok nazaj */
+@keyframes marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (max-width: 560px) { .marquee-track { animation-duration: 26s; } .marquee.second .marquee-track { animation-duration: 38s; } }
+.marquee-track { animation-duration: 70s; }
+.marquee.second .marquee-track { animation-duration: 100s; }
+@media (max-width: 560px) { .marquee-track { animation-duration: 40s; } .marquee.second .marquee-track { animation-duration: 60s; } }

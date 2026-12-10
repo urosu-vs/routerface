@@ -1,0 +1,21 @@
+# Render "Blueprint": Render iz te datoteke sam ustvari backend storitev.
+# Na render.com: New → Blueprint → izberi GitHub repozitorij routerface.
+services:
+  - type: web
+    name: routerface-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt -r requirements-postgres.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATABASE_URL        # povezavo do Supabase (Session pooler) prilepiš sam ob ustvarjanju
+        sync: false
+      - key: SECRET_KEY          # Render ustvari naključen ključ sam
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://routerface.netlify.app

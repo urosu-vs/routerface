@@ -1,0 +1,15 @@
+# Netlify zgradi samo frontend. Naslov backenda (Render) je v VITE_API_URL.
+[build]
+  base = "frontend"
+  command = "npm install && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  VITE_API_URL = "https://routerface-api.onrender.com"
+
+# vse poti vrnejo index.html (aplikacija sama ureja zaslone)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
