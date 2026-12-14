@@ -1,3 +1,4 @@
+import hashlib
 """Preizkus ZTE gonilnika na lažnem routerju (brez prave naprave)."""
 import json
 from urllib.parse import parse_qs
@@ -23,15 +24,18 @@ def fake_router(password="admin123", ld="ABC123"):
                     {"mac_addr": "aa:bb:cc:dd:ee:01", "hostname": "Telefon", "ip_addr": "192.168.0.100"}]})
             if cmd == "lan_station_list":
                 return httpx.Response(200, json={"lan_station_list": []})
-            return httpx.Response(200, json={"hardware_version": "MF289F", "mac_address": "11:22:33:44:55:66",
-                                             "wa_inner_version": "V1", "cr_version": "C1"})
+            return httpx.Response(200, json={"model_name": "MC801A", "hardware_version": "MC801AHW-1.0.0",
+                                             "mac_address": "11:22:33:44:55:66",
+                                             "wa_inner_version": "BD_MC801AV1.0.0B01", "cr_version": ""})
         form = {k: v[0] for k, v in parse_qs(request.content.decode()).items()}
         if form["goformId"] == "LOGIN":
             ok = form["password"] == zte._sha(zte._sha(password) + ld)
             state["logged"] = ok
             return httpx.Response(200, json={"result": "0" if ok else "3"})
         if form["goformId"] == "REBOOT_DEVICE":
-            expected_ad = zte._sha(zte._sha("V1C1") + "RDTOKEN")
+            # kot v service.js na MC801A: AD = hex_md5(hex_md5(rd0 + rd1) + RD)
+            md5 = lambda t: hashlib.md5(t.encode()).hexdigest()
+            expected_ad = md5(md5("BD_MC801AV1.0.0B01") + "RDTOKEN")
             state["rebooted"] = state["logged"] and form.get("AD") == expected_ad
             return httpx.Response(200, json={"result": "success" if state["rebooted"] else "failure"})
         return httpx.Response(404)
@@ -49,7 +53,7 @@ def make(monkeypatch, password):
 def test_zte_login_info_clients_reboot(monkeypatch):
     drv, state = make(monkeypatch, "admin123")
     info = drv.test_connection()
-    assert info.model == "ZTE MF289F"
+    assert info.model == "ZTE MC801A"
     clients = drv.get_clients()
     assert clients[0].name == "Telefon" and clients[0].mac_address == "AA:BB:CC:DD:EE:01"
     drv.reboot()

@@ -4,7 +4,8 @@ POZOR – EKSPERIMENTALNO: ZTE med modeli in različicami firmwara spreminja na�
 prijave. Ta gonilnik podpira dva pogosta načina:
   * novejši (npr. MC801A, MC888, MF289F): geslo = SHA256(SHA256(geslo) + LD)
   * starejši (npr. MF286, MF920): geslo = Base64(geslo)
-Za ukaze, ki nekaj spremenijo (ponovni zagon), novejši firmware zahteva še žeton AD.
+Za ukaze, ki nekaj spremenijo (ponovni zagon), novejši firmware zahteva še žeton
+AD = MD5(MD5(wa_inner_version + cr_version) + RD) – preverjeno na MC801A (BD_MC801AV1.0.0B01).
 
 Podprto: prijava, podatki o napravi, seznam povezanih naprav, ponovni zagon.
 Blokiranje in preusmeritev vrat dodamo, ko bo znan točen model in preizkušen na pravem routerju.
@@ -19,6 +20,10 @@ from .base import ClientInfo, DeviceDriver, DeviceError, DeviceInfo
 
 def _sha(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest().upper()
+
+
+def _md5(text: str) -> str:
+    return hashlib.md5(text.encode()).hexdigest()
 
 
 class ZteDriver(DeviceDriver):
@@ -75,7 +80,7 @@ class ZteDriver(DeviceDriver):
             return None
         if not rd:
             return None
-        return _sha(_sha(ver.get("wa_inner_version", "") + ver.get("cr_version", "")) + rd)
+        return _md5(_md5(ver.get("wa_inner_version", "") + ver.get("cr_version", "")) + rd)
 
     def _login(self) -> None:
         if self._logged_in:
@@ -102,8 +107,8 @@ class ZteDriver(DeviceDriver):
 
     def test_connection(self) -> DeviceInfo:
         self._login()
-        info = self._get("wa_inner_version,hardware_version,network_provider,network_type,signalbar,mac_address", multi=True)
-        model = info.get("hardware_version") or info.get("wa_inner_version") or "ZTE router"
+        info = self._get("model_name,wa_inner_version,hardware_version,network_provider,network_type,signalbar,mac_address", multi=True)
+        model = info.get("model_name") or info.get("hardware_version") or info.get("wa_inner_version") or "router"
         return DeviceInfo(model=f"ZTE {model}".strip(), mac_address=(info.get("mac_address") or None),
                           extra={k: info.get(k) for k in ("network_provider", "network_type", "signalbar")})
 
