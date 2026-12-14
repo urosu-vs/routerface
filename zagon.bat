@@ -9,20 +9,21 @@ echo.
 
 REM ---------- 1. ali sta namescena Python in Node.js ----------
 set "PY="
-where py >nul 2>nul && set "PY=py -3"
-if not defined PY ( where python >nul 2>nul && set "PY=python" )
+py -3 -c "import sys" >nul 2>nul && set "PY=py -3"
+if not defined PY ( python -c "import sys" >nul 2>nul && set "PY=python" )
 if not defined PY (
   echo  [NAPAKA] Python ni namescen ali ni v PATH.
   echo  Namesti ga s https://www.python.org/downloads/ in obkljukaj "Add python.exe to PATH".
   goto :napaka
 )
 %PY% --version
-where npm >nul 2>nul || (
-  echo  [NAPAKA] Node.js ni namescen ali ni v PATH.
+set "HASNPM="
+where npm >nul 2>nul && set "HASNPM=1"
+if not defined HASNPM if not exist frontend\dist\index.html (
+  echo  [NAPAKA] Node.js ni namescen in frontend ni zgrajen.
   echo  Namesti ga s https://nodejs.org/ ^(LTS^) in nato ponovno odpri to okno.
   goto :napaka
 )
-call node --version
 
 REM ---------- 2. Python okolje in knjiznice ----------
 if not exist backend\.venv\Scripts\python.exe (
@@ -35,6 +36,10 @@ echo  [2/4] Namescam Python knjiznice ^(prvic traja nekaj minut^) ...
 "%VPY%" -m pip install -q --disable-pip-version-check -r backend\requirements.txt || goto :napaka
 
 REM ---------- 3. frontend ----------
+if not defined HASNPM (
+  echo  [3/4] Node.js ni namescen - uporabim ze zgrajen frontend.
+  goto :zagon
+)
 echo  [3/4] Gradim frontend ...
 pushd frontend
 if not exist node_modules (
@@ -43,6 +48,7 @@ if not exist node_modules (
 call npm run build || ( popd & goto :napaka )
 popd
 
+:zagon
 REM ---------- 4. zagon ----------
 echo.
 echo  [4/4] RouterFace tece na:  http://localhost:8000
