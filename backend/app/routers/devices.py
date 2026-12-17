@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from ..config import settings
 from ..db import get_db
-from ..drivers import driver_for, make_driver
+from ..drivers import default_gateway, driver_for, local_ip_towards, make_driver
 from ..models import Device, Event, PortRule, User
 from ..schemas import (ClientRename, DeviceDetailOut, DeviceIn, DeviceOut, DeviceUpdate, EventOut, PortRuleIn,
                        PortRuleOut, PortRulePatch, StatsOut)
@@ -34,6 +34,16 @@ def list_devices(user: User = Depends(get_current_user), db: Session = Depends(g
 @router.get("/devices/{device_id}", response_model=DeviceDetailOut)
 def get_device(device_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     return device_out(get_owned_device(db, user, device_id), detail=True)
+
+
+@router.get("/network/gateway")
+def gateway(user: User = Depends(get_current_user)):
+    """Privzeti prehod računalnika, na katerem teče backend (router ali telefon z dostopno točko).
+
+    Smiselno samo pri lokalni namestitvi – na strežniku v oblaku vrne prehod strežnika.
+    """
+    gw = default_gateway()
+    return {"gateway": gw, "local_ip": local_ip_towards(gw) if gw else None}
 
 
 # ---------- dnevnik dogodkov ----------

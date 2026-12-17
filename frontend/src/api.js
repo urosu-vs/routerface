@@ -47,6 +47,7 @@ export const api = {
   devices: () => request('GET', '/devices'),
   device: id => request('GET', `/devices/${id}`),
   addDevice: body => request('POST', '/devices', body),
+  gateway: () => request('GET', '/network/gateway'),
   removeDevice: id => request('DELETE', `/devices/${id}`),
   reboot: id => request('POST', `/devices/${id}/reboot`),
   refresh: id => request('POST', `/devices/${id}/refresh`),

@@ -94,7 +94,7 @@ export default function DeviceDetail({ id, initialTab = 'overview', openRuleForm
             <div><span>Lokacija</span><span>{dev.location || '–'}</span></div>
             <div><span>Nazadnje dosegljiva</span><span>{fmtDate(dev.last_seen)}</span></div>
             <div><span>Povezanih odjemalcev</span><span>{dev.client_count}</span></div>
-            <div><span>Način povezave</span><span>{dev.driver === 'zte' ? 'ZTE (pravi router)' : 'Simulirana naprava'}</span></div>
+            <div><span>Način povezave</span><span>{{ zte: 'ZTE (pravi router)', generic: 'Splošna naprava (samo pregled)' }[dev.driver] || 'Simulirana naprava'}</span></div>
           </section>
           <section className="card pad manage">
             <h2>Upravljanje</h2>
@@ -131,7 +131,9 @@ export default function DeviceDetail({ id, initialTab = 'overview', openRuleForm
 
       {tab === 'clients' && (
         <>
-          {!caps.block && <div className="notice notice-info">Seznam naprav je prebran z routerja. Blokiranje za ta model še ni podprto.</div>}
+          {!caps.block && <div className="notice notice-info">{dev.driver === 'generic'
+            ? 'Seznam je dobljen s pregledom omrežja (ping in ARP). Ta naprava upravljanja navzven ne omogoča, zato blokiranja ni.'
+            : 'Seznam naprav je prebran z routerja. Blokiranje za ta model še ni podprto.'}</div>}
           {dev.clients.length > 0 && (
             <section className="card topo-card">
               <Topology center={{ label: dev.name, sub: dev.ip_address }}
@@ -296,7 +298,7 @@ function EditDialog({ dev, busy, onSave, onCancel }) {
         <h2 id="edit-title" style={{ fontSize: 20 }}>Uredi napravo</h2>
         <Field label="Ime naprave" value={name} onChange={e => { setName(e.target.value); setErr(''); }} autoFocus />
         <Field label="Lokacija" value={location} onChange={e => setLocation(e.target.value)} placeholder="npr. Dnevna soba" />
-        {dev.driver !== 'simulated' && (
+        {dev.driver === 'zte' && (
           <Field label="Novo geslo naprave (neobvezno)" type="password" value={password} autoComplete="off"
                  onChange={e => setPassword(e.target.value)} hint="Če ga vpišeš, ga RouterFace najprej preizkusi na napravi." />
         )}

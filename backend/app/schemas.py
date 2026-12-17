@@ -6,7 +6,7 @@ from typing import Annotated, Literal
 from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 DeviceType = Literal["Router", "Switch", "Dostopna točka"]
-DriverName = Literal["simulated", "zte"]
+DriverName = Literal["simulated", "zte", "generic"]
 
 # Vsi časi so shranjeni v UTC. SQLite vrne čas brez časovnega pasu, zato ga
 # označimo kot UTC – sicer bi ga brskalnik prebral kot lokalni čas (zamik 1 h).

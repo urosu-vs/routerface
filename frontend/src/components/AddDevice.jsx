@@ -10,8 +10,9 @@ const TYPES = [
 ];
 
 const DRIVERS = [
-  ['simulated', 'Simulirana naprava', 'Za preizkus aplikacije brez prave opreme.'],
-  ['zte', 'ZTE mobilni router (SIM)', 'Pravi ZTE 4G/5G router. Backend mora teči v istem omrežju.']
+  ['simulated', 'Simulirana naprava', 'Za preizkus aplikacije brez prave opreme.', null],
+  ['zte', 'ZTE mobilni router (SIM)', 'Pravi ZTE 4G/5G router. Backend mora teči v istem omrežju.', 'Router'],
+  ['generic', 'Splošna naprava (samo pregled)', 'Katerikoli router ali dostopna točka, tudi hotspot na telefonu. Pokaže povezane naprave, upravljanja ni.', null]
 ];
 
 export default function AddDevice({ onCancel, onAdded }) {
@@ -21,6 +22,19 @@ export default function AddDevice({ onCancel, onAdded }) {
   const [form, setForm] = useState({ name: '', ip: '', location: '', username: 'admin', password: '' });
   const [error, setError] = useState('');
   const [device, setDevice] = useState(null);
+  const [detecting, setDetecting] = useState(false);
+  const needsPassword = driver === 'zte';
+  const needsLogin = driver === 'simulated';
+
+  async function detect() {
+    setDetecting(true); setError('');
+    try {
+      const g = await api.gateway();
+      if (g.gateway) setForm(f => ({ ...f, ip: g.gateway }));
+      else setError('Prehoda ni bilo mogoče zaznati. Vpiši IP ročno.');
+    } catch (err) { setError(err.message); }
+    setDetecting(false);
+  }
   const set = k => e => { setForm({ ...form, [k]: e.target.value }); setError(''); };
 
   function pickType(t) {
@@ -34,12 +48,12 @@ export default function AddDevice({ onCancel, onAdded }) {
     e.preventDefault();
     if (!form.name.trim()) return setError('Vpiši ime naprave.');
     if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(form.ip.trim())) return setError('Vpiši veljaven IP naslov, npr. 192.168.1.1.');
-    if (driver === 'zte' && !form.password) return setError('Vpiši geslo za prijavo v router.');
+    if (needsPassword && !form.password) return setError('Vpiši geslo za prijavo v router.');
     setStep(3);
     try {
       const d = await api.addDevice({
         name: form.name.trim(), type, driver, ip_address: form.ip.trim(), location: form.location.trim() || null,
-        username: driver === 'zte' ? null : form.username || null, password: form.password || null
+        username: needsLogin ? form.username || null : null, password: driver === 'generic' ? null : form.password || null
       });
       setDevice(d);
     } catch (err) {
@@ -69,11 +83,11 @@ export default function AddDevice({ onCancel, onAdded }) {
       {step === 2 && (
         <form className="card pad" onSubmit={connect} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <h2>Podatki naprave: {type}</h2>
-          {type === 'Router' && (
+          {(
             <fieldset style={{ border: 'none', margin: 0, padding: 0, display: 'grid', gap: 10 }}>
               <legend className="field" style={{ marginBottom: 6, padding: 0 }}>Način povezave</legend>
               <div className="grid-2">
-                {DRIVERS.map(([id, label, desc]) => (
+                {DRIVERS.filter(d => !d[3] || d[3] === type).map(([id, label, desc]) => (
                   <button type="button" key={id} className="card choice" aria-pressed={driver === id} onClick={() => { setDriver(id); setError(''); }}>
                     <strong style={{ fontSize: 15 }}>{label}</strong><span className="muted">{desc}</span>
                   </button>
@@ -83,14 +97,26 @@ export default function AddDevice({ onCancel, onAdded }) {
           )}
           <Field label="Ime naprave" value={form.name} onChange={set('name')} placeholder="npr. Glavni router" />
           <div className="grid-2">
-            <Field label="IP naslov" className="mono" value={form.ip} onChange={set('ip')} placeholder="192.168.1.1"
-                   hint={driver === 'zte' ? 'ZTE routerji imajo navadno 192.168.0.1 ali 192.168.1.1.' : null} />
+            <div style={{ display: 'grid', gap: 6 }}>
+              <Field label="IP naslov" className="mono" value={form.ip} onChange={set('ip')} placeholder="192.168.1.1"
+                     hint={driver === 'zte' ? 'ZTE routerji imajo navadno 192.168.0.1 ali 192.168.1.1.'
+                       : driver === 'generic' ? 'Naslov naprave, na katero je povezan ta računalnik (privzeti prehod).' : null} />
+              {driver === 'generic' && (
+                <button type="button" className="btn btn-sm btn-secondary" style={{ justifySelf: 'start' }} onClick={detect} disabled={detecting}>
+                  {detecting ? 'Iščem …' : 'Zaznaj samodejno'}
+                </button>
+              )}
+            </div>
             <Field label="Lokacija" value={form.location} onChange={set('location')} placeholder="npr. Dnevna soba" />
-            {driver !== 'zte' && <Field label="Uporabniško ime naprave" value={form.username} onChange={set('username')} />}
-            <Field label={driver === 'zte' ? 'Geslo za spletni vmesnik routerja' : 'Geslo naprave'} type="password"
-                   value={form.password} onChange={set('password')} autoComplete="off" />
+            {needsLogin && <Field label="Uporabniško ime naprave" value={form.username} onChange={set('username')} />}
+            {driver !== 'generic' && (
+              <Field label={driver === 'zte' ? 'Geslo za spletni vmesnik routerja' : 'Geslo naprave'} type="password"
+                     value={form.password} onChange={set('password')} autoComplete="off" />
+            )}
           </div>
-          <p className="muted" style={{ margin: 0, fontSize: 13 }}>Podatke za prijavo najdeš na nalepki na dnu naprave. Geslo shranimo šifrirano.</p>
+          <p className="muted" style={{ margin: 0, fontSize: 13 }}>{driver === 'generic'
+            ? 'Geslo ni potrebno. Pregled omrežja traja nekaj sekund in deluje samo, ko RouterFace teče na računalniku v tem omrežju.'
+            : 'Podatke za prijavo najdeš na nalepki na dnu naprave. Geslo shranimo šifrirano.'}</p>
           {error && <p className="error" role="alert">{error}</p>}
           <div className="row wrap">
             <button className="btn btn-primary" type="submit">Poveži</button>
